@@ -8,6 +8,7 @@ const GATES: { prefix: string; envVar: string; realm: string }[] = [
   { prefix: "/friendly-care-v3", envVar: "FRIENDLY_CARE_DEMO_PASSWORD", realm: "Friendly Care V3 Preview" },
   { prefix: "/friendly-care", envVar: "FRIENDLY_CARE_DEMO_PASSWORD", realm: "Friendly Care Demo" },
   { prefix: "/jewelry", envVar: "JEWELRY_DEMO_PASSWORD", realm: "Jewelry Demo" },
+  { prefix: "/jewelry-v2", envVar: "JEWELRY_DEMO_PASSWORD", realm: "Jewelry Demo v2" },
   { prefix: "/ems-kusina", envVar: "EMS_KUSINA_DEMO_PASSWORD", realm: "Ems Kusina Demo" },
 ];
 
@@ -42,5 +43,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/friendly-care", "/friendly-care/:path*", "/friendly-care-v3", "/friendly-care-v3/:path*", "/jewelry", "/jewelry/:path*", "/ems-kusina", "/ems-kusina/:path*"],
+  matcher: ["/friendly-care", "/friendly-care/:path*", "/friendly-care-v3", "/friendly-care-v3/:path*", "/jewelry", "/jewelry/:path*", "/jewelry-v2", "/jewelry-v2/:path*", "/ems-kusina", "/ems-kusina/:path*"],
 };
