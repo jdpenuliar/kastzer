@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Mister HVAC — Heating & Cooling in Santa Clara, CA. AC repair, furnace service, heat pumps & ductless systems. 5.0-star rated. Call 669-679-2303." />
+<link rel="icon" href="data:," />
+<title>Mister HVAC — Heating & Cooling | Santa Clara, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F3F8F6;
+    --surface:#FFFFFF;
+    --surface-2:#F6F8F6;
+    --ink:#1D2B2E;
+    --ink-2:#5A6E71;
+    --ink-3:#8B9B9E;
+    --line:rgba(29,43,46,.09);
+    --navy:#1D2B2E;
+    --navy-2:#243638;
+    --cyan:#3E7D76;
+    --cyan-bright:#6BAFA6;
+    --teal:#3E7D76;
+    --teal-deep:#2F635D;
+    --ice:#EAF3F0;
+    --amber:#B07E46;
+    --amber-soft:#F8F1E4;
+    --brass:#B9975F;
+    --green:#3FA46A;
+    --shadow:0 28px 56px -28px rgba(62,90,88,.22);
+    --shadow-sm:0 12px 32px -14px rgba(62,90,88,.16);
+    --radius:26px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:"Marcellus",serif;letter-spacing:.01em;font-weight:400;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{ min-height:44px; }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .sq{border-radius:var(--radius);corner-shape:squircle}
+  .sq-sm{border-radius:18px;corner-shape:squircle}
+  .sq-lg{border-radius:36px;corner-shape:squircle}
+
+  /* ---------- top strip ---------- */
+  .topstrip{
+    background:var(--bg-soft);color:var(--ink-2);font-size:.82rem;font-weight:500;
+    border-bottom:1px solid var(--line);letter-spacing:.02em;
+  }
+  .topstrip .wrap{display:flex;align-items:center;gap:10px;justify-content:center;padding-top:9px;padding-bottom:9px;text-align:center;flex-wrap:wrap}
+  .dot-live{width:8px;height:8px;border-radius:50%;background:#3FA46A;box-shadow:0 0 0 4px rgba(63,164,106,.15);flex:none}
+  .dot-live.closed{background:#D9A441;box-shadow:0 0 0 4px rgba(217,164,65,.16)}
+  .topstrip a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--brass);font-weight:600}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;padding:16px 0}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+  .logo-mark{
+    width:46px;height:46px;flex:none;display:grid;place-items:center;color:var(--teal-deep);
+    background:var(--ice);border:1px solid var(--line);
+    border-radius:14px;corner-shape:squircle;
+  }
+  .logo b{font-family:"Marcellus",serif;font-weight:400;font-size:1.18rem;line-height:1.05;display:block;letter-spacing:.02em}
+  .logo span{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);display:block}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;font-weight:500;font-size:.93rem;color:var(--ink-2);
+    padding:10px 15px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.02em;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav-cta{display:flex;gap:10px;margin-left:8px;flex:none}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:0;
+    padding:13px 24px;border-radius:999px;min-height:48px;letter-spacing:.02em;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-call{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .btn-book{background:var(--teal-deep);color:#fff;box-shadow:0 14px 28px -14px rgba(47,99,93,.55)}
+  .btn-book:hover{transform:translateY(-1px);background:var(--teal)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .btn svg{flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 88% -10%, rgba(140,200,220,.18), transparent 62%),
+      radial-gradient(720px 460px at -12% 108%, rgba(107,175,166,.10), transparent 62%),
+      linear-gradient(180deg,#FFFFFF 0%, #F2F8F7 55%, #FFFFFF 100%);
+    color:var(--ink);
+  }
+  /* Breezy light theme is intentional — always white-dominant, never auto-dark */
+  :root{ color-scheme: light only; }
+  html,body{ background:#FFFFFF !important; }
+  
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:52px;
+    padding:76px 0 88px;align-items:center;position:relative;z-index:2;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.88);
+    border:1px solid var(--line);padding:9px 15px;border-radius:999px;box-shadow:var(--shadow-sm);
+    font-size:.83rem;font-weight:500;color:var(--ink-2);
+  }
+  
+  .stars{color:var(--brass);letter-spacing:2px;font-size:.8rem}
+  .hero h1{font-size:clamp(2.7rem,6vw,4.5rem);line-height:1.08;font-weight:400;margin:24px 0 20px}
+  .hero h1 .cool{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--teal)}
+  .hero h1 .warm{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--amber)}
+  .hero-sub{font-size:clamp(1.03rem,2vw,1.22rem);color:var(--ink-2);max-width:34rem;font-weight:400;line-height:1.75}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn-call-light{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+  
+  .btn-outline-light{background:rgba(255,255,255,.75);color:var(--ink);border:1px solid var(--line)}
+  
+  .hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--ink-2);font-size:.9rem;font-weight:500}
+  .hero-points span{display:inline-flex;gap:8px;align-items:center}
+  .hero-points svg{color:var(--teal)}
+
+  .hero-media{position:relative}
+  .hero-photo{
+    width:100%;height:520px;object-fit:cover;
+    border-radius:36px;corner-shape:squircle;
+    box-shadow:0 40px 72px -32px rgba(62,90,88,.35);
+  }
+  .float-card{
+    position:absolute;background:rgba(255,255,255,.97);color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:20px;corner-shape:squircle;box-shadow:0 24px 48px -20px rgba(62,90,88,.28);
+    padding:15px 17px;
+  }
+  
+  .fc-rating{top:22px;left:-24px}
+  .fc-rating .big{font-family:"Marcellus",serif;font-size:1.55rem;font-weight:400;line-height:1}
+  .fc-rating small{color:var(--ink-3);font-weight:500}
+  .fc-sameday{top:22px;right:-14px;display:flex;gap:11px;align-items:center}
+  .fc-sameday .ic{width:40px;height:40px;border-radius:12px;corner-shape:squircle;background:var(--ice);display:grid;place-items:center;color:var(--cyan);flex:none}
+  .fc-sameday b{display:block;font-size:.92rem;line-height:1.3;font-weight:600}
+  .fc-sameday small{color:var(--ink-3);font-weight:500}
+
+  /* thermostat widget */
+  .thermo{
+    position:absolute;left:18px;bottom:-26px;width:308px;max-width:calc(100% - 24px);
+    background:rgba(255,255,255,.97);border:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-radius:26px;corner-shape:squircle;padding:19px;color:var(--ink);
+    box-shadow:0 30px 56px -24px rgba(62,90,88,.32);
+  }
+  
+  .thermo-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .thermo .t-label{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+  .thermo .t-temp{font-family:"Marcellus",serif;font-size:2.7rem;font-weight:400;line-height:1}
+  .thermo .t-temp sup{font-size:1.1rem;color:var(--ink-3)}
+  .thermo .t-mode{font-size:.8rem;font-weight:600;color:var(--teal)}
+  .mode-toggle{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .mode-toggle button{
+    border:0;cursor:pointer;border-radius:999px;padding:7px 13px;min-height:36px;
+    font:inherit;font-size:.78rem;font-weight:600;background:transparent;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .mode-toggle button.on-cool{background:var(--teal);color:#fff}
+  .mode-toggle button.on-heat{background:#D9A679;color:#3A240E}
+  .thermo input[type="range"]{width:100%;accent-color:var(--teal);min-height:32px;cursor:pointer}
+  .thermo-scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-3);font-weight:600}
+  .thermo-foot{margin-top:8px;font-size:.78rem;color:var(--ink-2);font-weight:500;display:flex;justify-content:space-between;gap:8px}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--surface);color:var(--ink-3);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite;padding:16px 0}
+  .marquee span{font-family:"Marcellus",serif;font-weight:400;font-size:.92rem;letter-spacing:.14em;text-transform:uppercase;padding:0 18px;white-space:nowrap;display:inline-flex;align-items:center;gap:36px}
+  .marquee i{width:6px;height:6px;border-radius:50%;background:var(--brass);opacity:.7;display:inline-block;flex:none}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none} }
+
+  /* ---------- sections ---------- */
+  section{padding:100px 0}
+  .kicker{font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+  .sec-head{max-width:640px;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.85rem);line-height:1.15;font-weight:400}
+  .sec-head p{color:var(--ink-2);margin-top:14px;font-size:1.06rem;font-weight:400;line-height:1.75}
+
+  /* services bento */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .svc{
+    background:var(--surface);border:1px solid var(--line);padding:30px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;gap:11px;min-height:215px;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .svc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .svc .ic{width:50px;height:50px;border-radius:15px;corner-shape:squircle;display:grid;place-items:center;flex:none}
+  .ic-cool{background:var(--ice);color:var(--cyan)}
+  .ic-warm{background:var(--amber-soft);color:var(--amber)}
+  .ic-mix{background:var(--surface-2);color:var(--ink)}
+  .svc h3{font-size:1.22rem;font-weight:400}
+  .svc p{color:var(--ink-2);font-size:.95rem;font-weight:400;line-height:1.7;flex:1}
+  .svc a{font-weight:600;font-size:.9rem;color:var(--cyan);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+  .svc.photo{padding:0;min-height:265px}
+  .svc.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .svc.photo .overlay{
+    position:absolute;inset:auto 0 0 0;padding:52px 24px 22px;color:#fff;
+    background:linear-gradient(180deg,transparent,rgba(29,43,46,.78));
+  }
+  .svc.photo h3{color:#fff}
+  .svc.photo p{color:#E6EDEA}
+  .span2{grid-column:span 2}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--surface);border:1px solid var(--line);padding:32px}
+  .step .num{
+    font-family:"Marcellus",serif;font-weight:400;font-size:1rem;width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;background:var(--surface);border:1px solid var(--brass);color:var(--amber);margin-bottom:18px;
+  }
+  .step h3{font-size:1.18rem;margin-bottom:9px}
+  .step p{color:var(--ink-2);font-weight:400;font-size:.97rem;line-height:1.7}
+
+  /* why / stats */
+  .why{background:var(--bg-soft)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .why-photo{width:100%;height:460px;object-fit:cover;box-shadow:var(--shadow)}
+  .checklist{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px}
+  .checklist li{display:flex;gap:13px;font-weight:400;color:var(--ink-2);align-items:flex-start;line-height:1.65}
+  .checklist .ck{width:26px;height:26px;flex:none;border-radius:9px;corner-shape:squircle;background:var(--ice);color:var(--cyan);display:grid;place-items:center;margin-top:2px}
+  .checklist b{color:var(--ink);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+  .stat{background:var(--surface);border:1px solid var(--line);padding:26px;text-align:left}
+  .stat .n{font-family:"Marcellus",serif;font-size:2.1rem;font-weight:400;line-height:1}
+  .stat .n em{font-style:normal;color:var(--brass);font-size:1.3rem}
+  .stat p{color:var(--ink-3);font-weight:500;font-size:.87rem;margin-top:7px}
+
+  /* reviews */
+  .rating-hero{
+    display:flex;gap:30px;align-items:center;flex-wrap:wrap;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);box-shadow:var(--shadow-sm);
+    padding:38px;margin-bottom:16px;
+  }
+  .rating-hero .score{font-family:"Marcellus",serif;font-size:3.6rem;font-weight:400;line-height:1}
+  .rating-hero .stars{font-size:1.15rem}
+  .rating-hero p{color:var(--ink-2);font-weight:400;max-width:26rem;line-height:1.7}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .theme{background:var(--surface);border:1px solid var(--line);padding:30px}
+  .theme .stars{font-size:.9rem}
+  .theme h3{font-size:1.14rem;margin:11px 0 9px}
+  .theme p{color:var(--ink-2);font-weight:400;font-size:.95rem;line-height:1.7}
+
+  /* areas */
+  .areas{display:flex;flex-wrap:wrap;gap:10px}
+  .areas span{
+    background:var(--surface);border:1px solid var(--line);font-weight:500;font-size:.92rem;
+    padding:11px 19px;border-radius:999px;color:var(--ink-2);
+  }
+  .areas span.home{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
+
+  /* faq */
+  .faq{display:grid;gap:12px;max-width:820px}
+  details.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:20px;corner-shape:squircle;padding:4px 24px}
+  details.faq-item summary{cursor:pointer;font-family:"Marcellus",serif;font-weight:400;font-size:1.06rem;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:"+";font-size:1.4rem;color:var(--brass);font-weight:400;line-height:1}
+  details.faq-item[open ] summary::after{content:"–"}
+  details.faq-item p{color:var(--ink-2);font-weight:400;line-height:1.7;padding:0 0 20px}
+
+  /* booking */
+  .book{background:linear-gradient(180deg,var(--bg-soft),var(--bg));color:var(--ink);position:relative;overflow:hidden;border-top:1px solid var(--line)}
+  .book::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 90% 0%,rgba(107,175,166,.14),transparent 60%);pointer-events:none}
+  .book-grid{display:grid;grid-template-columns:1fr;gap:52px;position:relative;z-index:1;max-width:680px}
+  .book h2{font-size:clamp(2rem,4vw,2.75rem);line-height:1.15}
+  .book .lede{color:var(--ink-2);margin-top:15px;font-weight:400;font-size:1.04rem;line-height:1.75;max-width:30rem}
+  .contact-rows{display:grid;gap:12px;margin-top:32px}
+  .contact-row{
+    display:flex;gap:15px;align-items:center;background:var(--surface);
+    border:1px solid var(--line);padding:17px 19px;text-decoration:none;color:var(--ink);
+  }
+  .contact-row .ic{width:44px;height:44px;flex:none;border-radius:13px;corner-shape:squircle;background:var(--ice);display:grid;place-items:center;color:var(--teal)}
+  .contact-row small{display:block;color:var(--ink-3);font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+  .contact-row b{font-size:1.01rem;font-weight:600}
+  /* footer */
+  footer{padding:60px 0 110px;background:var(--surface);border-top:1px solid var(--line)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h4{font-family:"Marcellus",serif;font-weight:400;font-size:1rem;margin:0 0 15px}
+  footer p,footer a,footer li{color:var(--ink-2);font-weight:400;font-size:.93rem;line-height:1.7}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--cyan)}
+  .foot-bottom{border-top:1px solid var(--line);margin-top:42px;padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .foot-bottom p{font-size:.82rem;color:var(--ink-3)}
+
+  /* sticky mobile bar */
+  .mobile-bar{
+    position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;
+    display:none;gap:10px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+    border:1px solid var(--line);padding:10px;border-radius:22px;corner-shape:squircle;
+    box-shadow:0 24px 48px -18px rgba(62,90,88,.35);
+  }
+  
+  .mobile-bar a{flex:1}
+  .mobile-bar .btn{width:100%}
+
+
+  /* content is always visible — no scroll-gated reveals, so nothing
+     renders blank in a full-page load or capture */
+  .rv{opacity:1}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:64px;padding-top:48px}
+    .hero-photo{height:420px}
+    .fc-rating{left:12px}
+    .fc-sameday{right:12px}
+    .why-grid,.book-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .themes{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    section{padding:72px 0}
+    .nav-links{display:none}
+    .nav-cta .btn-call{display:none}
+    .bento{grid-template-columns:1fr}
+    .span2{grid-column:span 1}
+    .hero-photo{height:340px}
+    .hero-points{gap:10px 16px}
+    .hero-points span{font-size:.85rem}
+    .thermo{left:10px;bottom:-18px}
+    .fc-sameday{display:none}
+    .foot-grid{grid-template-columns:1fr}
+    .mobile-bar{display:flex}
+    footer{padding-bottom:120px}
+    .rating-hero{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+
+<div class="topstrip">
+  <div class="wrap">
+    <span class="dot-live" id="liveDot" aria-hidden="true"></span>
+    <span id="openStatus">Checking hours…</span>
+    <span aria-hidden="true">·</span>
+    <span>2904 El Camino Real, Santa Clara</span>
+    <span aria-hidden="true">·</span>
+    <a href="tel:+16696792303">Call 669-679-2303</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Mister HVAC home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </span>
+      <span><b>Mister HVAC</b><span>Heating &amp; Cooling</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-call" href="tel:+16696792303">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        669-679-2303
+      </a>
+      <a class="btn btn-book" href="tel:+16696792303">Call Now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 · 49 reviews on Birdeye · Santa Clara, CA</span>
+        <h1>Your home,<br /><span class="cool">cool</span> in summer.<br /><span class="warm">Warm</span> all winter.</h1>
+        <p class="hero-sub">The ease of a five-star stay, at home — quiet air, clean comfort, and nothing to think about. Mister HVAC is Santa Clara's 5.0-star heating &amp; cooling team, right on El Camino Real.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-call-light" href="tel:+16696792303">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            Call 669-679-2303
+          </a>
+          <a class="btn btn-outline-light" href="https://maps.app.goo.gl/xz4wQ654No8pc9SAA?g_st=ic" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+        <div class="hero-points">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Local Santa Clara team</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>5.0-star rated on Birdeye</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Open 7 days a week</span>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img class="hero-photo" src="assets/hero-ac.png" alt="Mister HVAC technician servicing a wall-mounted air conditioner in a bright modern Santa Clara home" />
+        <div class="float-card fc-rating" aria-label="Rated 5.0 out of 5">
+          <div class="big">5.0 <span class="stars" aria-hidden="true">★★★★★</span></div>
+          <small>49 reviews on Birdeye</small>
+        </div>
+        <div class="float-card fc-sameday">
+          <span class="ic" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </span>
+          <span><b>Right here in Santa Clara</b><small>2904 El Camino Real · Open 7 days</small></span>
+        </div>
+        <div class="thermo" role="group" aria-label="Interactive thermostat demo">
+          <div class="thermo-top">
+            <div>
+              <div class="t-label">Living Room</div>
+              <div class="t-temp"><span id="tVal">72</span><sup>°F</sup></div>
+              <div class="t-mode" id="tMode">Cooling · Set to 72°</div>
+            </div>
+            <div class="mode-toggle" role="group" aria-label="Mode">
+              <button type="button" id="btnCool" class="on-cool" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg> Cool</button>
+              <button type="button" id="btnHeat" aria-pressed="false">Heat</button>
+            </div>
+          </div>
+          <input type="range" id="tRange" min="60" max="85" value="72" aria-label="Set temperature in degrees Fahrenheit" />
+          <div class="thermo-scale"><span>60°</span><span>85°</span></div>
+          <div class="thermo-foot"><span id="tFeels">Perfect comfort, lower bills.</span><span>Try it ↑</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>AC Repair <i></i></span><span>Furnace Service <i></i></span><span>Heat Pumps <i></i></span><span>Ductless Mini-Splits <i></i></span><span>Smart Thermostats <i></i></span><span>Maintenance Plans <i></i></span><span>Heating &amp; Cooling <i></i></span><span>Open 7 Days <i></i></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">What we do</p>
+        <h2>Every system. One call.</h2>
+        <p>From a quick repair to a full system replacement, one local team handles your heating and cooling end to end.</p>
+      </div>
+      <div class="bento">
+        <article class="svc sq rv">
+          <span class="ic ic-cool"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6 4 18M12 2l-2 3M12 2l2 3M12 22l-2-3M12 22l2-3M4 6l3.4.6M4 6 4.6 9.4M20 18l-3.4-.6M20 18l-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/></svg></span>
+          <h3>AC Repair &amp; Service</h3>
+          <p>Warm air, strange noises, short cycling — we diagnose fast and fix it on the spot in most visits.</p>
+          <a href="tel:+16696792303">Call for AC service <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc sq photo span2 rv">
+          <img src="assets/install.jpg" alt="Technician installing a wall-mounted air conditioning unit in a sunlit room" loading="lazy" />
+          <div class="overlay">
+            <h3>AC Installation</h3>
+            <p>High-efficiency systems sized right for your home — quiet, efficient, and installed clean.</p>
+          </div>
+        </article>
+        <article class="svc sq rv">
+          <span class="ic ic-warm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 7 13 5.5 13 3c-3 2-5 5-5 8-1-.7-1.7-1.7-2-3-1 1.5-2 3.6-2 5.5C4 19.2 7.6 22 12 22z"/></svg></span>
+          <h3>Furnace &amp; Heating</h3>
+          <p>Furnace repair, replacement, and safety checks so winter never catches you off guard.</p>
+          <a href="tel:+16696792303">Call for heating service <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc sq photo rv">
+          <img src="assets/exterior.jpg" alt="Modern high-efficiency outdoor heat pump unit beside a Santa Clara home" loading="lazy" />
+          <div class="overlay">
+            <h3>Heat Pumps</h3>
+            <p>One system that heats and cools — and cuts energy bills in the Bay Area climate.</p>
+          </div>
+        </article>
+        <article class="svc sq rv">
+          <span class="ic ic-mix"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10h11a3 3 0 1 0-3-3M2 14h15a3 3 0 1 1-3 3M2 18h7"/></svg></span>
+          <h3>Ductless Mini-Splits</h3>
+          <p>Room-by-room comfort for additions, garages, ADUs, and homes without ductwork.</p>
+          <a href="tel:+16696792303">Call for a quote <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc sq photo rv">
+          <img src="assets/thermostat.webp" alt="Smart thermostat set to 72 degrees on a hallway wall" loading="lazy" />
+          <div class="overlay">
+            <h3>Smart Thermostats</h3>
+            <p>Control your comfort from anywhere — installed and set up for you.</p>
+          </div>
+        </article>
+        <article class="svc sq rv">
+          <span class="ic ic-cool"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+          <h3>Maintenance &amp; Tune-Ups</h3>
+          <p>Seasonal tune-ups that catch small issues early, extend system life, and keep warranties valid.</p>
+          <a href="tel:+16696792303">Call to schedule a tune-up <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p style="margin-top:18px;color:var(--ink-3);font-weight:600;font-size:.86rem">Concept preview: the service lineup above is illustrative — the final menu is confirmed with Mister HVAC before this site goes live.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">How it works</p>
+        <h2>Fixed in three steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step sq rv"><div class="num">1</div><h3>Give us a call</h3><p>Reach us at <a href="tel:+16696792303"><b>669-679-2303</b></a>. Tell us what your system is doing — or not doing — and we'll set up your visit.</p></div>
+        <div class="step sq rv"><div class="num">2</div><h3>We diagnose &amp; explain</h3><p>A technician inspects your system, explains what's going on in plain language, and walks you through your options.</p></div>
+        <div class="step sq rv"><div class="num">3</div><h3>Work done, walked through</h3><p>We complete the work you approved, test the system with you, and show you exactly what was done before we leave.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="why-grid">
+        <div class="rv">
+          <p class="kicker">Why Mister HVAC</p>
+          <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.12">The neighbor Santa Clara calls first</h2>
+          <ul class="checklist">
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Perfect 5.0 rating</b> — 49 reviews on Birdeye, and every one of them five stars.</span></li>
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Local &amp; on El Camino Real</b> — based right here in Santa Clara, not a call center three states away.</span></li>
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Open 7 days a week</b> — weekdays 7am–8pm, weekends 9am–7pm, because breakdowns don't check the calendar.</span></li>
+            <li><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Heating &amp; cooling, one team</b> — AC, furnaces, and full systems handled by the same local crew.</span></li>
+          </ul>
+        </div>
+        <div class="rv">
+          <img class="why-photo sq-lg" src="assets/furnace.webp" alt="Technician testing a residential furnace control board during a heating service visit" loading="lazy" />
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat sq-sm rv"><div class="n">5.0<em>★</em></div><p>Average rating</p></div>
+        <div class="stat sq-sm rv"><div class="n" data-count="49">49</div><p>Five-star reviews</p></div>
+        <div class="stat sq-sm rv"><div class="n">7 <em>days</em></div><p>Open every week</p></div>
+        <div class="stat sq-sm rv"><div class="n">100<em>%</em></div><p>Five-star review record</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">Reviews</p>
+        <h2>A perfect score, earned one home at a time</h2>
+      </div>
+      <div class="rating-hero sq rv">
+        <div>
+          <div class="score">5.0</div>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        </div>
+        <p>49 reviews on Birdeye — and not a single one under five stars. The record, by the numbers:</p>
+        <a class="btn btn-call-light" href="tel:+16696792303" style="margin-left:auto">Call 669-679-2303</a>
+      </div>
+      <div class="themes">
+        <div class="theme sq rv">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <h3>49 reviews, one score</h3>
+          <p>Every review counted in Birdeye's listing for Mister HVAC in Santa Clara adds up to a perfect 5.0 average.</p>
+        </div>
+        <div class="theme sq rv">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <h3>Zero sub-five-star reviews</h3>
+          <p>A 5.0 average across 49 reviews means every customer who rated the work gave it the full five stars.</p>
+        </div>
+        <div class="theme sq rv">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <h3>Same story on Google</h3>
+          <p>One directory reports Mister HVAC's Google reviews at 5.0 as well — a perfect score wherever customers find them.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:64px" class="rv">
+        <p class="kicker">Service area</p>
+        <h2 style="font-size:1.5rem;margin-bottom:18px">Proudly serving the South Bay</h2>
+        <div class="areas">
+          <span class="home">Santa Clara — home base</span>
+          <span>San Jose</span><span>Sunnyvale</span><span>Cupertino</span><span>Mountain View</span><span>Milpitas</span><span>Campbell</span><span>Los Gatos</span><span>Saratoga</span><span>Los Altos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker">Good to know</p>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq rv">
+        <details class="faq-item">
+          <summary>How fast can you get here?</summary>
+          <p>We're open 7 days a week — weekdays 7am–8pm and weekends 9am–7pm — from our shop at 2904 El Camino Real in Santa Clara. Call <a href="tel:+16696792303">669-679-2303</a> and we'll tell you the earliest available appointment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does pricing work?</summary>
+          <p>Every system and every job is different, so the honest answer is: call <a href="tel:+16696792303">669-679-2303</a> and we'll explain what a visit includes and what to expect before you book.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Repair or replace — how do I decide?</summary>
+          <p>As a rule of thumb: if your system is under 10 years old and the repair is modest, repair usually wins. If it's 12–15+ years old, losing efficiency, or facing a major repair, replacement often pays for itself in lower bills. We'll show you both numbers and let you decide — no pressure either way.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How often should my system be serviced?</summary>
+          <p>Twice a year is ideal — a spring tune-up for cooling and a fall check for heating. Regular maintenance catches small problems early, keeps efficiency up, and protects your manufacturer's warranty.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you install smart thermostats and ductless systems?</summary>
+          <p>They're part of the lineup shown on this site — ductless mini-splits are great for ADUs, additions, and room-by-room control. Call <a href="tel:+16696792303">669-679-2303</a> and we'll talk through the right option for your home.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="book" id="contact">
+    <div class="wrap book-grid">
+      <div class="rv">
+        <p class="kicker">Get in touch</p>
+        <h2>Comfort is one call away.</h2>
+        <p class="lede">Booking is by phone — call us and a real person will set up your appointment. Or stop by the shop on El Camino Real.</p>
+        <div class="contact-rows">
+          <a class="contact-row sq-sm" href="tel:+16696792303">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <span><small>Call us</small><b>669-679-2303</b></span>
+          </a>
+          <a class="contact-row sq-sm" href="https://maps.app.goo.gl/xz4wQ654No8pc9SAA?g_st=ic" target="_blank" rel="noopener">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span><small>Visit us — get directions</small><b>2904 El Camino Real, Santa Clara, CA 95051</b></span>
+          </a>
+          <div class="contact-row sq-sm" role="note">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <span><small>Hours</small><b>Mon–Fri 7am–8pm · Sat–Sun 9am–7pm</b></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:14px">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+          </span>
+          <span><b>Mister HVAC</b><span>Heating &amp; Cooling</span></span>
+        </a>
+        <p>Santa Clara's 5.0-star heating &amp; cooling team. AC, furnaces, heat pumps, and ductless systems — installed and repaired by local pros.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">AC Repair &amp; Installation</a></li>
+          <li><a href="#services">Furnace &amp; Heating</a></li>
+          <li><a href="#services">Heat Pumps</a></li>
+          <li><a href="#services">Ductless Mini-Splits</a></li>
+          <li><a href="#services">Maintenance Plans</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit or call</h4>
+        <ul>
+          <li>2904 El Camino Real<br />Santa Clara, CA 95051</li>
+          <li><a href="tel:+16696792303">669-679-2303</a></li>
+          <li>Mon–Fri · 7am–8pm</li>
+          <li>Sat–Sun · 9am–7pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Mister HVAC – Heating and Cooling, Santa Clara, CA</p>
+      <p>Concept website preview for Mister HVAC — services and details shown are illustrative and to be confirmed with the business before launch.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-book" href="tel:+16696792303">Call 669-679-2303</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Duplicate marquee content for a seamless loop */
+  var track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* Open-now status from real hours: Mon–Fri 7–20, Sat–Sun 9–19 (local time) */
+  function openStatus(){
+    var now = new Date();
+    var day = now.getDay(); // 0 Sun … 6 Sat
+    var mins = now.getHours()*60 + now.getMinutes();
+    var open, close, label;
+    if(day >= 1 && day <= 5){ open = 7*60; close = 20*60; label = 'Mon–Fri 7am–8pm'; }
+    else { open = 9*60; close = 19*60; label = 'Sat–Sun 9am–7pm'; }
+    var el = document.getElementById('openStatus');
+    var dot = document.getElementById('liveDot');
+    if(mins >= open && mins < close){
+      el.textContent = 'Open now · Closes ' + (close === 20*60 ? '8pm' : '7pm') + ' today';
+      dot.classList.remove('closed');
+    } else {
+      el.textContent = 'Currently closed · ' + label;
+      dot.classList.add('closed');
+    }
+  }
+  openStatus();
+  setInterval(openStatus, 60000);
+
+  /* Interactive thermostat */
+  var range = document.getElementById('tRange');
+  var tVal = document.getElementById('tVal');
+  var tMode = document.getElementById('tMode');
+  var tFeels = document.getElementById('tFeels');
+  var btnCool = document.getElementById('btnCool');
+  var btnHeat = document.getElementById('btnHeat');
+  var mode = 'cool';
+  function feelsFor(t){
+    if(mode === 'cool'){
+      if(t <= 68) return 'Ice-cold. Maximum chill.';
+      if(t <= 73) return 'Perfect comfort, lower bills.';
+      if(t <= 78) return 'Light and breezy.';
+      return 'Barely cooling — turn it down!';
+    }
+    if(t < 66) return 'Just taking the edge off.';
+    if(t <= 72) return 'Cozy, not stuffy.';
+    if(t <= 78) return 'Properly toasty.';
+    return 'Sauna mode. Bold choice.';
+  }
+  function renderThermo(){
+    var t = parseInt(range.value, 10);
+    tVal.textContent = t;
+    range.style.accentColor = mode === 'cool' ? '#3E7D76' : '#B07E46';
+    tMode.textContent = (mode === 'cool' ? 'Cooling' : 'Heating') + ' · Set to ' + t + '°';
+    tMode.style.color = mode === 'cool' ? '#2F635D' : '#96682F';
+    tFeels.textContent = feelsFor(t);
+    btnCool.className = mode === 'cool' ? 'on-cool' : '';
+    btnCool.setAttribute('aria-pressed', mode === 'cool' ? 'true' : 'false');
+    btnHeat.className = mode === 'heat' ? 'on-heat' : '';
+    btnHeat.setAttribute('aria-pressed', mode === 'heat' ? 'true' : 'false');
+  }
+  range.addEventListener('input', renderThermo);
+  btnCool.addEventListener('click', function(){ mode = 'cool'; renderThermo(); });
+  btnHeat.addEventListener('click', function(){ mode = 'heat'; renderThermo(); });
+  renderThermo();
+
+  /* Reveal on scroll */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: .12 });
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  /* Animated counter for review count */
+  var counter = document.querySelector('[data-count]');
+  if(counter){
+    var target = parseInt(counter.getAttribute('data-count'), 10);
+    if(reduce){ counter.textContent = target; }
+    else {
+      var cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(!en.isIntersecting) return;
+          cio.disconnect();
+          var start = null;
+          function tick(ts){
+            if(!start) start = ts;
+            var p = Math.min((ts - start) / 1100, 1);
+            counter.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if(p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: .4 });
+      cio.observe(counter);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
